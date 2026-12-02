@@ -1,29 +1,30 @@
 /* Move down content because we have a fixed navbar that is 3.5rem tall */
 body {
-    padding-top: 3.5rem;
+  padding-top: 3.5rem;
 }
-.btn, .jumbotron {
-    border-radius: 0;
+.btn,
+.jumbotron {
+  border-radius: 0;
 }
 .jumbotron {
-    background: #FAFAFA;
+  background: #fafafa;
 }
 .spot {
-    padding: 2rem;
-    margin-bottom: 1.5rem;
-    cursor: pointer;
-    background: #FAFAFA;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  background: #fafafa;
 }
 .unavailable {
-    opacity: 0.5;
-    cursor: default;
+  opacity: 0.5;
+  cursor: default;
 }
 .slot {
-    background: #FAFAFA;
-    width: 100%;
-    text-align: center;
-    padding: 1rem;
+  background: #fafafa;
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
 }
 .slot.filled {
-    border: 2px solid #44b844;
+  border: 2px solid #44b844;
 }

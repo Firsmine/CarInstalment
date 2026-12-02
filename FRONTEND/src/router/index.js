@@ -9,6 +9,10 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      path: "/",
+      redirect: "/login",
+    },
+    {
       path: "/login",
       name: "login",
       component: LoginView,
@@ -34,7 +38,7 @@ const router = createRouter({
     },
     {
       path: "/installments/:id",
-      name: "login",
+      name: "installmentDetail",
       component: LoginView,
       meta: { requiresAuth: true },
     },

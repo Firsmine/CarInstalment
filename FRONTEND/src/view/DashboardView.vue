@@ -1,6 +1,6 @@
 <template>
   <main>
-    <NavBar/>
+    <NavBar />
     <!-- S: Header -->
     <header class="jumbotron">
       <div class="container">
@@ -203,6 +203,7 @@
           </div>
         </div>
       </section>
+    </div>
     <Footer />
   </main>
 </template>

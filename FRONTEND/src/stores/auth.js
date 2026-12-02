@@ -1,4 +1,3 @@
-import { reactive } from "vue";
 import { ref, computed } from "vue";
 import api from "../services/api";
 import router from "../router";
@@ -12,7 +11,7 @@ const isLoggedIn = computed(() => !!token.value);
 
 async function login(id_card_number, password) {
   try {
-    const response = await api.post("/login", {
+    const response = await api.post("/auth/login", {
       id_card_number,
       password,
     });
@@ -38,7 +37,7 @@ async function login(id_card_number, password) {
 
 async function logout() {
   try {
-    await api.post("/logout");
+    await api.post("/auth/logout");
   } finally {
     ((token.value = null),
       (user.value = null),

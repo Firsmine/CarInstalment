@@ -45,17 +45,17 @@ const router = createRouter({
   ],
 });
 
-router.beforeEach((to) => {
-  const authenticated = isAuthenticated();
-  if (to.meta.guessOnly && authenticated) {
-    return { name: dashboard };
-  }
-  if (to.meta.requiresAuth && !authenticated) {
-    return {
-      name: "login",
-      query: { redirect: to.fullPath },
-    };
-  }
-});
+// router.beforeEach((to) => {
+//   const authenticated = isAuthenticated();
+//   if (to.meta.guessOnly && authenticated) {
+//     return { name: dashboard };
+//   }
+//   if (to.meta.requiresAuth && !authenticated) {
+//     return {
+//       name: "login",
+//       query: { redirect: to.fullPath },
+//     };
+//   }
+// });
 
 export default router;

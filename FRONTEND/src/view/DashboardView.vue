@@ -1,6 +1,7 @@
+<script setup></script>
+
 <template>
   <main>
-    <NavBar />
     <!-- S: Header -->
     <header class="jumbotron">
       <div class="container">
@@ -204,11 +205,5 @@
         </div>
       </section>
     </div>
-    <Footer />
   </main>
 </template>
-
-<script setup>
-import Footer from "../components/Footer.vue";
-import NavBar from "../components/NavBar.vue";
-</script>

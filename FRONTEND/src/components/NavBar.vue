@@ -1,8 +1,37 @@
+<script setup>
+import { ref } from "vue";
+import { useAuthStore } from "../stores/auth";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+const authStore = useAuthStore();
+const isLoggingOut = ref(false);
+const { user, isLoggedIn } = authStore;
+
+async function handleAuthClick() {
+  if (!isLoggedIn.value) {
+    router.push({ name: "login" });
+    return;
+  }
+
+  isLoggingOut.value = true;
+  try {
+    await authStore.logout();
+  } catch {
+    console.error("Logout failed", error);
+    alert(error.response?.data?.message || "Failed to logout");
+  } finally {
+    isLoggingOut.value = false;
+  }
+}
+</script>
 <template>
   <!-- navbar regis n validation -->
-  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
+  <!-- <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
     <div class="container">
-      <a class="navbar-brand" href="#">Installment Cars</a>
+      <RouterLink to="/dashboard" class="navbar-brand" href="#"
+        >Installment Cars</RouterLink
+      >
       <button
         class="navbar-toggler"
         type="button"
@@ -23,12 +52,14 @@
         </ul>
       </div>
     </div>
-  </nav>
+  </nav> -->
 
   <!-- main nav -->
-  <!-- <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
     <div class="container">
-      <a class="navbar-brand" href="#">Installment Cars</a>
+      <RouterLink to="/dashboard" class="navbar-brand" href="#"
+        >Installment Cars</RouterLink
+      >
       <button
         class="navbar-toggler"
         type="button"
@@ -44,13 +75,26 @@
       <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav ml-auto">
           <li class="nav-item">
-            <a class="nav-link" href="#">Marsito Kusmawati</a>
+            <a class="nav-link" href="#">{{ user?.name || "guest" }}</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">Logout</a>
+            <button
+              class="nav-link"
+              type="button"
+              @click="handleAuthClick"
+              :disabled="isLoggingOut"
+            >
+              {{
+                !isLoggedIn
+                  ? "Login"
+                  : isLoggingOut
+                    ? "Logging out..."
+                    : "Logout"
+              }}
+            </button>
           </li>
         </ul>
       </div>
     </div>
-  </nav> -->
+  </nav>
 </template>

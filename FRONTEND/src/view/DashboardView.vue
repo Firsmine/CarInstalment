@@ -1,4 +1,21 @@
-<script setup></script>
+<script setup>
+import { onMounted } from "vue";
+import { useValidationStore } from "../stores/validation";
+
+const validationStore = useValidationStore();
+const errorMessage = ref("");
+const loading = ref(false);
+const form = ref({
+  job: "",
+  job_description: "",
+  income: "",
+  reason_accept: "",
+});
+
+onMounted(() => {
+  getValidation();
+});
+</script>
 
 <template>
   <main>

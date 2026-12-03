@@ -19,15 +19,16 @@ class ApplicationController extends Controller
             'data'=>['installment'=>$application->map(function($app){
                 return [
                     'id'=>$app->id,
-                    'car' => $app->car,
-                    'brand' => $app->brand,
-                    'price' => $app->price,
-                    'description' => $app->description,
+                    'car' => $app->instalment?->cars,
+                    'brand' => $app->instalment?->brand?->brand,
+                    'price' => $app->instalment?->price,
+                    'description' => $app->instalment?->description,
                     'application' => [
                         'month' => (string) $app->availableMonth->month,
                         'nominal' => (string) $app->availableMonth->nominal,
                         'apply_status' => $app->status ? $app->status->status : 'pending',
                         'notes' => $app->notes,
+                        'date' => $app->date,
                     ]
                 ];
             })]

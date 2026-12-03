@@ -3,25 +3,32 @@ import { ref, onMounted } from "vue";
 import { useValidationStore } from "../stores/validation";
 import { useApplicationStore } from "../stores/application";
 
-const validationStore = useValidationStore();
-const applicationStore = useApplicationStore();
+// const validationStore = useValidationStore();
+// const applicationStore = useApplicationStore();
 const errorMessage = ref("");
 const loading = ref(false);
-const form = ref({
-  job: "",
-  job_description: "",
-  income: "",
-  reason_accept: "",
-});
+const {
+  applications,
+  getApplication,
+  error: applicationError,
+} = useApplicationStore();
+const {
+  validations,
+  getValidation,
+  error: validationError,
+} = useValidationStore();
 
 onMounted(async () => {
   loading.value = true;
   try {
-    await validationStore.getValidation();
-    await instalmentStore.getInstalment();
+    await Promise.all([getValidation(), getApplication()]);
   } catch (err) {
-    errorMessage.value =
-      err.response?.data?.message || "No validation data found";
+    errorMessage.value = errorMessage.value =
+      err.response?.data?.message ||
+      validationError.value ||
+      applicationError.value ||
+      "Failed to load dashboard";
+    console.error("dashboard error", err);
   } finally {
     loading.value = false;
   }
@@ -62,7 +69,7 @@ onMounted(async () => {
 
           <!-- S: Society Data Validation Box (Pending) -->
           <div
-            v-for="validation in validationStore.validations"
+            v-for="validation in validations"
             :key="validation.id"
             class="col-md-4"
           >
@@ -174,45 +181,49 @@ onMounted(async () => {
 
             <!-- S: Installment Cars Box (Registered) -->
             <div
-              v-for="application in applicationStore.applications"
+              v-for="application in applications"
               :key="application.id"
               class="col-md-6"
             >
               <div class="card card-default">
                 <div class="card-header border-0">
-                  <h5 class="mb-0">{{ application.instalment_id.cars }}</h5>
+                  <h5 class="mb-0">
+                    {{ application.car || "Unknown Car" }}
+                  </h5>
                 </div>
                 <div class="card-body p-0">
                   <table class="table table-striped mb-0">
                     <tr>
                       <th>Description</th>
                       <td class="text-muted">
-                        {{ application.instalment_id.description }}
+                        {{ application.description }}
                       </td>
                     </tr>
                     <tr>
                       <th>Price</th>
                       <td class="text-muted">
-                        Rp. {{ application.instalment_id.price }}
+                        Rp. {{ application.price ?? "-" }}
                       </td>
                     </tr>
                     <tr>
                       <th>Installment</th>
                       <td class="text-muted">
-                        {{ application.available_months_id.month }} Months
+                        {{ application.application?.month }} Months
                         <span class="badge badge-info">{{
-                          application.status
+                          application.application.apply_status
                         }}</span>
                       </td>
                     </tr>
                     <tr>
                       <th>Apply Date</th>
-                      <td class="text-muted">{{ application.date }}</td>
+                      <td class="text-muted">
+                        {{ application.application?.date }}
+                      </td>
                     </tr>
                     <tr>
                       <th>Notes</th>
                       <td class="text-muted">
-                        {{ application.notes }}
+                        {{ application.application?.notes }}
                       </td>
                     </tr>
                   </table>

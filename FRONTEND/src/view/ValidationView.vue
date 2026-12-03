@@ -1,6 +1,5 @@
 <template>
   <main>
-    <NavBar />
     <!-- S: Header -->
     <header class="jumbotron">
       <div class="container">
@@ -58,11 +57,14 @@
         <button class="btn btn-primary">Send Request</button>
       </form>
     </div>
-    <Footer />
   </main>
 </template>
 
 <script setup>
-import Footer from "../components/Footer.vue";
-import NavBar from "../components/NavBar.vue";
+const form = ref({
+  job: "",
+  job_description: "",
+  income: "",
+  reason_accept: "",
+});
 </script>

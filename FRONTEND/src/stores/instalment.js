@@ -3,7 +3,7 @@ import api from "../services/api";
 
 const installment = ref([]);
 const loading = ref(false);
-const error = red(null);
+const error = ref(null);
 
 async function getInstalment() {
   loading.value = true;

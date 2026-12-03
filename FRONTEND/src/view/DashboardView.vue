@@ -1,8 +1,10 @@
 <script setup>
-import { onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { useValidationStore } from "../stores/validation";
+import { useApplicationStore } from "../stores/application";
 
 const validationStore = useValidationStore();
+const applicationStore = useApplicationStore();
 const errorMessage = ref("");
 const loading = ref(false);
 const form = ref({
@@ -12,8 +14,17 @@ const form = ref({
   reason_accept: "",
 });
 
-onMounted(() => {
-  getValidation();
+onMounted(async () => {
+  loading.value = true;
+  try {
+    await validationStore.getValidation();
+    await instalmentStore.getInstalment();
+  } catch (err) {
+    errorMessage.value =
+      err.response?.data?.message || "No validation data found";
+  } finally {
+    loading.value = false;
+  }
 });
 </script>
 
@@ -41,8 +52,8 @@ onMounted(() => {
                 <h5 class="mb-0">Data Validation</h5>
               </div>
               <div class="card-body">
-                <a href="" class="btn btn-primary btn-block"
-                  >+ Request validation</a
+                <RouterLink to="/validations" class="btn btn-primary btn-block"
+                  >+ Request validation</RouterLink
                 >
               </div>
             </div>
@@ -50,7 +61,11 @@ onMounted(() => {
           <!-- E: Link to Request Data Validation -->
 
           <!-- S: Society Data Validation Box (Pending) -->
-          <div class="col-md-4">
+          <div
+            v-for="validation in validationStore.validations"
+            :key="validation.id"
+            class="col-md-4"
+          >
             <div class="card card-default">
               <div class="card-header border-0">
                 <h5 class="mb-0">Data Validation</h5>
@@ -59,23 +74,33 @@ onMounted(() => {
                 <table class="table table-striped mb-0">
                   <tr>
                     <th>Status</th>
-                    <td><span class="badge badge-info">Pending</span></td>
+                    <td>
+                      <span class="badge badge-info">{{
+                        validation.status
+                      }}</span>
+                    </td>
                   </tr>
                   <tr>
                     <th>Job</th>
-                    <td class="text-muted">-</td>
+                    <td class="text-muted">{{ validation.job || "-" }}</td>
                   </tr>
                   <tr>
                     <th>Income/Month</th>
-                    <td class="text-muted">Rp. 300.000</td>
+                    <td class="text-muted">
+                      Rp. {{ validation.income || "-" }}
+                    </td>
                   </tr>
                   <tr>
                     <th>Validator</th>
-                    <td class="text-muted">-</td>
+                    <td class="text-muted">
+                      {{ validation.validator || "-" }}
+                    </td>
                   </tr>
                   <tr>
                     <th>Validator Notes</th>
-                    <td class="text-muted">-</td>
+                    <td class="text-muted">
+                      {{ validation.validator_notes || "-" }}
+                    </td>
                   </tr>
                 </table>
               </div>
@@ -84,7 +109,7 @@ onMounted(() => {
           <!-- E: Society Data Validation Box (Pending) -->
 
           <!-- S: Society Data Validation Box (Accepted) -->
-          <div class="col-md-4">
+          <!-- <div class="col-md-4">
             <div class="card card-default">
               <div class="card-header border-0">
                 <h5 class="mb-0">Data Validation</h5>
@@ -114,7 +139,7 @@ onMounted(() => {
                 </table>
               </div>
             </div>
-          </div>
+          </div> -->
           <!-- E: Society Data Validation Box (Accepted) -->
         </div>
       </section>
@@ -128,8 +153,10 @@ onMounted(() => {
               <h4 class="section-title text-muted">My Installment Cars</h4>
             </div>
             <div class="col-md-4">
-              <a href="" class="btn btn-primary btn-lg btn-block"
-                >+ Add Installment Cars</a
+              <RouterLink
+                to="/installments"
+                class="btn btn-primary btn-lg btn-block"
+                >+ Add Installment Cars</RouterLink
               >
             </div>
           </div>
@@ -146,35 +173,46 @@ onMounted(() => {
             <!-- E: Installment Cars info -->
 
             <!-- S: Installment Cars Box (Registered) -->
-            <div class="col-md-6">
+            <div
+              v-for="application in applicationStore.applications"
+              :key="application.id"
+              class="col-md-6"
+            >
               <div class="card card-default">
                 <div class="card-header border-0">
-                  <h5 class="mb-0">Toyota FT 86</h5>
+                  <h5 class="mb-0">{{ application.instalment_id.cars }}</h5>
                 </div>
                 <div class="card-body p-0">
                   <table class="table table-striped mb-0">
                     <tr>
                       <th>Description</th>
-                      <td class="text-muted">Toyota FT 86 car is the best</td>
+                      <td class="text-muted">
+                        {{ application.instalment_id.description }}
+                      </td>
                     </tr>
                     <tr>
                       <th>Price</th>
-                      <td class="text-muted">Rp. 900.000.000</td>
+                      <td class="text-muted">
+                        Rp. {{ application.instalment_id.price }}
+                      </td>
                     </tr>
                     <tr>
                       <th>Installment</th>
                       <td class="text-muted">
-                        12 Months <span class="badge badge-info">Pending</span>
+                        {{ application.available_months_id.month }} Months
+                        <span class="badge badge-info">{{
+                          application.status
+                        }}</span>
                       </td>
                     </tr>
                     <tr>
                       <th>Apply Date</th>
-                      <td class="text-muted">Desember 12, 2024</td>
+                      <td class="text-muted">{{ application.date }}</td>
                     </tr>
                     <tr>
                       <th>Notes</th>
                       <td class="text-muted">
-                        I want this one, because i am rich.
+                        {{ application.notes }}
                       </td>
                     </tr>
                   </table>
@@ -183,7 +221,7 @@ onMounted(() => {
             </div>
             <!-- S: Installment Cars Box (Registered) -->
             <!-- S: Installment Cars Box (Registered) -->
-            <div class="col-md-6">
+            <!-- <div class="col-md-6">
               <div class="card card-default">
                 <div class="card-header border-0">
                   <h5 class="mb-0">Nissan Livina</h5>
@@ -216,7 +254,7 @@ onMounted(() => {
                   </table>
                 </div>
               </div>
-            </div>
+            </div> -->
             <!-- S: Installment Cars Box (Registered) -->
           </div>
         </div>

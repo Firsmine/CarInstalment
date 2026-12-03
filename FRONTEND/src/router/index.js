@@ -4,6 +4,7 @@ import LoginView from "../view/LoginView.vue";
 import DashboardView from "../view/DashboardView.vue";
 import InstallmentView from "../view/InstallmentView.vue";
 import ValidationView from "../view/ValidationView.vue";
+import InstallmentDetailView from "../view/InstallmentDetailView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -39,7 +40,7 @@ const router = createRouter({
     {
       path: "/installments/:id",
       name: "installmentDetail",
-      component: LoginView,
+      component: InstallmentDetailView,
       meta: { requiresAuth: true },
     },
   ],

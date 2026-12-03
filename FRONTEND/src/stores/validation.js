@@ -22,9 +22,9 @@ async function getValidation() {
 
 async function createValidation(form) {
   loading.value = true;
-  error.value = "";
+  error.value = null;
   try {
-    const response = api.post("/validations", form);
+    const response = await api.post("/validations", form);
     return response.data;
   } catch (err) {
     error.value = err.response?.data?.message || "Failed to make validation";
